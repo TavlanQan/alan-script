@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/alan-registry", "crates/alan-font"]
+members = ["crates/alan-registry", "crates/alan-font", "crates/alan-translit"]
 
 [workspace.package]
 version    = "0.1.0"

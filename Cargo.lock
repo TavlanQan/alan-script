@@ -26,6 +26,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "alan-translit"
+version = "0.1.0"
+dependencies = [
+ "alan-registry",
+ "anyhow",
+ "clap",
+]
+
+[[package]]
 name = "anstream"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

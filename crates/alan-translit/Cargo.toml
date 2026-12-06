@@ -1,0 +1,11 @@
+[package]
+name = "alan-translit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+alan-registry = { path = "../alan-registry" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
