@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-# members заполняются на шаге 2 (крейт alan-registry и последующие)
+members = ["crates/alan-registry"]
 
 [workspace.package]
 version    = "0.1.0"
