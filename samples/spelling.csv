@@ -3,3 +3,5 @@ word,glyphs_in_reading_order,note
 ДЖАШЛА,DZHE SHA EL A,medial А omitted; final А written
 УРЧУКЪ,O_U ER CHE OKQ,initial У written; УКЪ is one ligature
 УРЧУКЪНУ,O_U ER CHE OKQ EN O_U,ligature keeps У in mid-word; final У written
+ЛИК,LIKQ,soft Л and soft К map to LIKQ (same glyph as ЛЫКЪ)
+ЛЫКЪ,LIKQ,hard Л and hard К map to LIKQ

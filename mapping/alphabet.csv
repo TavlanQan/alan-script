@@ -1,57 +1,57 @@
-id,cp,name,kind,reading,written_at,status,notes
-A001,E000,BE,consonant,Б,any,planned,
-A002,E001,BE_APOS,consonant,Б',any,planned,apostrophe series; meaning pending
-A003,E002,GHE_APOS,consonant,Г',any,planned,apostrophe series; meaning pending
-A004,E003,GHE,consonant,Г,any,planned,glyph resembles Cyrillic Ж; not a separate letter
-A005,E004,DE,consonant,Д,any,planned,
-A006,E005,DE_APOS,consonant,Д',any,planned,apostrophe series; meaning pending
-A007,E006,DZHE,consonant,ДЖ,any,planned,glyph looks similar to A029 ZHE; verify against sketches
-A008,E007,ZE,consonant,З,any,planned,
-A009,E008,KA_APOS,consonant,К',any,planned,apostrophe series; meaning pending
-A010,E009,KA,consonant,К,any,planned,
-A011,E00A,EL,consonant,Л,any,planned,
-A012,E00B,EL_APOS,consonant,Л',any,planned,apostrophe series; meaning pending
-A013,E00C,EM,consonant,М,any,planned,
-A014,E00D,EN,consonant,Н,any,planned,glyph resembles Cyrillic С; not a separate letter
-A015,E00E,EN_APOS,consonant,Н',any,planned,apostrophe series; meaning pending
-A016,E00F,ENG,consonant,НГ,any,planned,
-A017,E010,PE,consonant,П,any,planned,
-A018,E011,ER,consonant,Р,any,planned,glyph resembles Cyrillic Ч; not a separate letter
-A019,E012,ER_APOS,consonant,Р',any,planned,apostrophe series; meaning pending
-A020,E013,ES,consonant,С,any,planned,
-A021,E014,ES_APOS,consonant,С',any,planned,apostrophe series; meaning pending
-A022,E015,TE,consonant,Т,any,planned,
-A023,E016,TE_APOS,consonant,Т',any,planned,apostrophe series; meaning pending
-A024,E017,CHE,consonant,Ч,any,planned,
-A025,E018,KHA,consonant,Х,any,planned,
-A026,E019,SHA,consonant,Ш,any,planned,
-A027,E01A,SHORT_I,consonant,Й,any,planned,
-A028,E01B,SHORT_U,consonant,Ў,any,planned,
-A029,E01C,ZHE,consonant,Ж,any,planned,glyph looks similar to A007 DZHE; verify against sketches
-V001,E040,A,vowel,А,final,planned,
-V002,E041,Y,vowel,Ы,any,planned,
-V003,E042,O_U,vowel,О|У,initial|final,planned,one glyph for two readings
-V004,E043,YO_YU,vowel,Ё|Ю,initial|final,planned,one glyph for two readings
-V005,E044,E,vowel,Е|Э,final,planned,one glyph for two readings
-V006,E045,I,vowel,И,any,planned,
-L001,E060,DIM_DYM,ligature,ДИМ|ДЫМ,any,planned,
-L002,E061,EK_YUK_KE,ligature,ЁК|ЮК|КЁ|КЮ,any,planned,
-L003,E062,YKQ,ligature,ЫКЪ|КЪЫ,any,planned,
-L004,E063,OKQ,ligature,ОКЪ|УКЪ|КЪО|КЪУ,any,planned,
-L005,E064,LIKQ,ligature,ЛЫКЪ|ЛИК,any,planned,
-L006,E065,LT_LD,ligature,ЛТ|ЛД,any,planned,
-L007,E066,NCH_NSH,ligature,НЧ|НШ,any,planned,
-L008,E067,IM_MI,ligature,ИМ|МИ|ЫМ|МЫ,any,planned,
-L009,E068,ICH_CHI,ligature,ИЧ|ЧИ,any,planned,
-L010,E069,NT_ND,ligature,НТ|НД,any,planned,
-L011,E06A,SHIM_SHYM,ligature,ШИМ|ШЫМ,any,planned,
-PUN001,E090,WORD_SEPARATOR,separator,СЛОВО,any,planned,single dot
-PUN002,E091,SENTENCE_SEPARATOR,separator,ПРЕДЛОЖЕНИЕ,any,planned,two dots (vertical)
-PUN003,E092,THOUGHT_SEPARATOR,separator,МЫСЛЬ,any,planned,three dots (vertical)
-N001,E100,ONE,numeral,1,any,planned,one vertical stroke
-N002,E101,FIVE,numeral,5,any,planned,one slanted stroke
-N003,E102,TEN,numeral,10,any,planned,X
-N004,E103,FIFTY,numeral,50,any,planned,star family; X with short lower stem
-N005,E104,HUNDRED,numeral,100,any,planned,star family; X with full vertical
-N006,E105,FIVE_HUNDRED,numeral,500,any,planned,star family; X with vertical and short horizontal
-N007,E106,THOUSAND,numeral,1000,any,planned,star family; X with vertical and full horizontal (8 rays)
+id,cp,name,kind,reading,written_at,status,notes,soft_of
+A001,E000,BE,consonant,Б,any,planned,,
+A002,E001,BE_APOS,consonant,Б',any,planned,soft variant of BE,BE
+A003,E002,GHE_APOS,consonant,Г',any,planned,soft variant of GHE,GHE
+A004,E003,GHE,consonant,Г,any,planned,glyph resembles Cyrillic Ж; not a separate letter,
+A005,E004,DE,consonant,Д,any,planned,,
+A006,E005,DE_APOS,consonant,Д',any,planned,soft variant of DE,DE
+A007,E006,DZHE,consonant,ДЖ,any,planned,glyph looks similar to A029 ZHE; verify against sketches,
+A008,E007,ZE,consonant,З,any,planned,,
+A009,E008,KA_APOS,consonant,К',any,planned,soft variant of KA,KA
+A010,E009,KA,consonant,К,any,planned,,
+A011,E00A,EL,consonant,Л,any,planned,,
+A012,E00B,EL_APOS,consonant,Л',any,planned,soft variant of EL,EL
+A013,E00C,EM,consonant,М,any,planned,,
+A014,E00D,EN,consonant,Н,any,planned,glyph resembles Cyrillic С; not a separate letter,
+A015,E00E,EN_APOS,consonant,Н',any,planned,soft variant of EN,EN
+A016,E00F,ENG,consonant,НГ,any,planned,,
+A017,E010,PE,consonant,П,any,planned,,
+A018,E011,ER,consonant,Р,any,planned,glyph resembles Cyrillic Ч; not a separate letter,
+A019,E012,ER_APOS,consonant,Р',any,planned,soft variant of ER,ER
+A020,E013,ES,consonant,С,any,planned,,
+A021,E014,ES_APOS,consonant,С',any,planned,soft variant of ES,ES
+A022,E015,TE,consonant,Т,any,planned,,
+A023,E016,TE_APOS,consonant,Т',any,planned,soft variant of TE,TE
+A024,E017,CHE,consonant,Ч,any,planned,,
+A025,E018,KHA,consonant,Х,any,planned,,
+A026,E019,SHA,consonant,Ш,any,planned,,
+A027,E01A,SHORT_I,consonant,Й,any,planned,,
+A028,E01B,SHORT_U,consonant,Ў,any,planned,,
+A029,E01C,ZHE,consonant,Ж,any,planned,glyph looks similar to A007 DZHE; verify against sketches,
+V001,E040,A,vowel,А,final,planned,,
+V002,E041,Y,vowel,Ы,any,planned,,
+V003,E042,O_U,vowel,О|У,initial|final,planned,one glyph for two readings,
+V004,E043,YO_YU,vowel,Ё|Ю,initial|final,planned,one glyph for two readings,
+V005,E044,E,vowel,Е|Э,final,planned,one glyph for two readings,
+V006,E045,I,vowel,И,any,planned,,
+L001,E060,DIM_DYM,ligature,ДИМ|ДЫМ,any,planned,,
+L002,E061,EK_YUK_KE,ligature,ЁК|ЮК|КЁ|КЮ,any,planned,,
+L003,E062,YKQ,ligature,ЫКЪ|КЪЫ,any,planned,,
+L004,E063,OKQ,ligature,ОКЪ|УКЪ|КЪО|КЪУ,any,planned,,
+L005,E064,LIKQ,ligature,ЛЫКЪ|ЛИК,any,planned,,
+L006,E065,LT_LD,ligature,ЛТ|ЛД,any,planned,,
+L007,E066,NCH_NSH,ligature,НЧ|НШ,any,planned,,
+L008,E067,IM_MI,ligature,ИМ|МИ|ЫМ|МЫ,any,planned,,
+L009,E068,ICH_CHI,ligature,ИЧ|ЧИ,any,planned,,
+L010,E069,NT_ND,ligature,НТ|НД,any,planned,,
+L011,E06A,SHIM_SHYM,ligature,ШИМ|ШЫМ,any,planned,,
+PUN001,E090,WORD_SEPARATOR,separator,СЛОВО,any,planned,single dot,
+PUN002,E091,SENTENCE_SEPARATOR,separator,ПРЕДЛОЖЕНИЕ,any,planned,two dots (vertical),
+PUN003,E092,THOUGHT_SEPARATOR,separator,МЫСЛЬ,any,planned,three dots (vertical),
+N001,E100,ONE,numeral,1,any,planned,one vertical stroke,
+N002,E101,FIVE,numeral,5,any,planned,one slanted stroke,
+N003,E102,TEN,numeral,10,any,planned,X,
+N004,E103,FIFTY,numeral,50,any,planned,star family; X with short lower stem,
+N005,E104,HUNDRED,numeral,100,any,planned,star family; X with full vertical,
+N006,E105,FIVE_HUNDRED,numeral,500,any,planned,star family; X with vertical and short horizontal,
+N007,E106,THOUSAND,numeral,1000,any,planned,star family; X with vertical and full horizontal (8 rays),

@@ -18,6 +18,8 @@ pub struct Record {
     pub written_at: String,
     pub status: String,
     pub notes: String,
+    /// Пусто для твёрдых/не-согласных; имя твёрдого согласного для мягких.
+    pub soft_of: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -150,6 +152,7 @@ pub fn validate_data(
     let mut names_to_record: HashMap<&str, &Record> = HashMap::new();
     let mut all_readings: HashSet<&str> = HashSet::new();
     let mut ligature_names: HashSet<&str> = HashSet::new();
+    let mut has_soft: HashSet<&str> = HashSet::new();
 
     for (idx, rec) in alphabet.iter().enumerate() {
         let line = Some(idx + 2);
@@ -260,6 +263,62 @@ pub fn validate_data(
         if rec.kind == "ligature" {
             ligature_names.insert(rec.name.as_str());
         }
+        if !rec.soft_of.is_empty() {
+            has_soft.insert(rec.soft_of.as_str());
+        }
+    }
+
+    // --- softness ---
+    for (idx, rec) in alphabet.iter().enumerate() {
+        if rec.soft_of.is_empty() {
+            continue;
+        }
+        let line = Some(idx + 2);
+        if rec.kind != "consonant" {
+            issues.push(ValidationIssue::error(
+                "alphabet.csv",
+                line,
+                format!("soft_of задан для не-согласного '{}'", rec.name),
+            ));
+            continue;
+        }
+        match names_to_record.get(rec.soft_of.as_str()) {
+            None => issues.push(ValidationIssue::error(
+                "alphabet.csv",
+                line,
+                format!("soft_of '{}' не найден в реестре", rec.soft_of),
+            )),
+            Some(hard) => {
+                if hard.kind != "consonant" {
+                    issues.push(ValidationIssue::error(
+                        "alphabet.csv",
+                        line,
+                        format!(
+                            "soft_of '{}' имеет kind '{}', а не consonant",
+                            hard.name, hard.kind
+                        ),
+                    ));
+                }
+                if !hard.soft_of.is_empty() {
+                    issues.push(ValidationIssue::error(
+                        "alphabet.csv",
+                        line,
+                        format!("soft_of '{}' сам является мягким (soft-of-soft)", hard.name),
+                    ));
+                }
+                let soft_reading_base = rec.reading.trim_end_matches('\'');
+                if soft_reading_base != hard.reading {
+                    issues.push(ValidationIssue::error(
+                        "alphabet.csv",
+                        line,
+                        format!(
+                            "мягкий '{}' читается '{}', а его твёрдый '{}' читается '{}'",
+                            rec.name, rec.reading, hard.name, hard.reading
+                        ),
+                    ));
+                }
+            }
+        }
     }
 
     // --- ligatures.csv ---
@@ -300,6 +359,23 @@ pub fn validate_data(
                     format!("часть input '{}' не найдена в реестре", part),
                 ));
             }
+        }
+
+        // Предупреждение при смешении твёрдых и мягких частей в одном правиле
+        let parts: Vec<&str> = lig.input.split('+').collect();
+        let any_soft = parts.iter().any(|p| p.ends_with("_APOS"));
+        let any_hard_with_soft = parts
+            .iter()
+            .any(|p| !p.ends_with("_APOS") && has_soft.contains(p));
+        if any_soft && any_hard_with_soft {
+            issues.push(ValidationIssue::warning(
+                "ligatures.csv",
+                line,
+                format!(
+                    "input '{}' смешивает твёрдые и мягкие части — возможна опечатка",
+                    lig.input
+                ),
+            ));
         }
 
         if !seen_pairs.insert((lig.glyph.as_str(), lig.input.as_str())) {
@@ -483,20 +559,45 @@ mod tests {
             written_at: "any".into(),
             status: "planned".into(),
             notes: String::new(),
+            soft_of: String::new(),
+        }
+    }
+
+    fn soft_consonant(id: &str, cp: &str, name: &str, hard: &str, reading: &str) -> Record {
+        Record {
+            id: id.into(),
+            cp: cp.into(),
+            name: name.into(),
+            kind: "consonant".into(),
+            reading: reading.into(),
+            written_at: "any".into(),
+            status: "planned".into(),
+            notes: String::new(),
+            soft_of: hard.into(),
         }
     }
 
     #[test]
-    fn read_alphabet_v03() {
+    fn read_alphabet_v04() {
         let records = read_alphabet(&mapping_dir()).expect("read_alphabet must succeed");
         assert_eq!(records.len(), 56);
         assert_eq!(records[0].id, "A001");
         assert_eq!(records[0].name, "BE");
         assert_eq!(records[0].reading, "Б");
+        assert_eq!(records[0].soft_of, "");
+        assert_eq!(records[1].name, "BE_APOS");
+        assert_eq!(records[1].soft_of, "BE");
     }
 
     #[test]
-    fn validate_current_v03_has_no_errors() {
+    fn read_alphabet_v04_has_nine_soft_consonants() {
+        let records = read_alphabet(&mapping_dir()).expect("read_alphabet must succeed");
+        let soft_count = records.iter().filter(|r| !r.soft_of.is_empty()).count();
+        assert_eq!(soft_count, 9);
+    }
+
+    #[test]
+    fn validate_current_v04_has_no_errors() {
         let issues = validate(&mapping_dir()).expect("validate must succeed");
         let errors: Vec<_> = issues
             .iter()
@@ -504,7 +605,7 @@ mod tests {
             .collect();
         assert!(
             errors.is_empty(),
-            "неожиданные ошибки в v0.3: {:#?}",
+            "неожиданные ошибки в v0.4: {:#?}",
             errors
         );
     }
@@ -532,7 +633,6 @@ mod tests {
 
     #[test]
     fn validate_detects_cp_out_of_kind_range() {
-        // consonant с cp из диапазона гласных
         let alphabet = vec![consonant("A001", "E040", "AA")];
         let issues = validate_data(&alphabet, &[], &[], &[]);
         assert!(issues.iter().any(|i| i.message.contains("вне диапазона")));
@@ -549,6 +649,7 @@ mod tests {
             written_at: "any".into(),
             status: "planned".into(),
             notes: String::new(),
+            soft_of: String::new(),
         }];
         let ligatures = vec![Ligature {
             glyph: "LT".into(),
@@ -574,6 +675,7 @@ mod tests {
             written_at: "any".into(),
             status: "planned".into(),
             notes: String::new(),
+            soft_of: String::new(),
         }];
         let issues = validate_data(&alphabet, &[], &[], &[]);
         assert!(issues
@@ -593,6 +695,7 @@ mod tests {
                 written_at: "any".into(),
                 status: "planned".into(),
                 notes: String::new(),
+                soft_of: String::new(),
             },
             Record {
                 id: "L002".into(),
@@ -603,6 +706,7 @@ mod tests {
                 written_at: "any".into(),
                 status: "planned".into(),
                 notes: String::new(),
+                soft_of: String::new(),
             },
         ];
         let ligatures = vec![
@@ -647,5 +751,48 @@ mod tests {
         assert!(issues
             .iter()
             .any(|i| i.message.contains("'UNKNOWN'") && i.message.contains("ТЕСТ")));
+    }
+
+    #[test]
+    fn validate_soft_of_missing_hard() {
+        let alphabet = vec![soft_consonant(
+            "A001",
+            "E000",
+            "BE_APOS",
+            "BE_MISSING",
+            "Б'",
+        )];
+        let issues = validate_data(&alphabet, &[], &[], &[]);
+        assert!(
+            issues
+                .iter()
+                .any(|i| i.message.contains("soft_of 'BE_MISSING'")
+                    && i.message.contains("не найден"))
+        );
+    }
+
+    #[test]
+    fn validate_soft_of_points_to_soft() {
+        let alphabet = vec![
+            consonant("A001", "E000", "BE"),
+            soft_consonant("A002", "E001", "BE_APOS", "BE", "Б'"),
+            soft_consonant("A003", "E002", "BE_DOUBLE", "BE_APOS", "Б'"),
+        ];
+        let issues = validate_data(&alphabet, &[], &[], &[]);
+        assert!(issues
+            .iter()
+            .any(|i| i.message.contains("soft-of-soft") && i.message.contains("BE_APOS")));
+    }
+
+    #[test]
+    fn validate_soft_of_reading_mismatch() {
+        let alphabet = vec![
+            consonant("A001", "E000", "BE"),
+            soft_consonant("A002", "E001", "BE_APOS", "BE", "П'"),
+        ];
+        let issues = validate_data(&alphabet, &[], &[], &[]);
+        assert!(issues
+            .iter()
+            .any(|i| i.message.contains("читается 'П''") && i.message.contains("'Б'")));
     }
 }
