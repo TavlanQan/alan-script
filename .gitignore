@@ -5,3 +5,4 @@ target/
 /font/*.ttf
 /font/*.otf
 /font/*.woff2
+/font/*.ufo/
