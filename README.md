@@ -23,3 +23,12 @@ keyboard/   раскладки клавиатуры
 mapping/    таблицы соответствий
 
 samples/    образцы текстов и исходных шрифтов
+
+## Лицензии
+
+- Код (`crates/`, `*.rs`, `Cargo.toml`): **MIT OR Apache-2.0**
+- Данные (`mapping/`, `samples/`): **CC0-1.0**
+- Документация (`docs/`, `README.md`): **CC BY 4.0**
+- Шрифт (`font/`, `svg/`): **SIL OFL 1.1**
+
+Полная карта — в `LICENSES.md`.
