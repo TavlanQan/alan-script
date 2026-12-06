@@ -1,0 +1,7 @@
+target/
+*.swp
+*~
+.DS_Store
+/font/*.ttf
+/font/*.otf
+/font/*.woff2
