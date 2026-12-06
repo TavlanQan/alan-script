@@ -1,9 +1,10 @@
-//! CLI-обёртка над `alan_registry`. Вся логика — в lib.rs, чтобы её
-//! можно было тестировать без запуска процесса.
+//! CLI-обёртка над `alan_registry`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use clap::{Parser, Subcommand};
+
+use alan_registry::{validate, Severity};
 
 #[derive(Parser)]
 #[command(
@@ -29,10 +30,41 @@ enum Cmd {
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Check => {
-            println!("mapping_dir = {}", cli.mapping_dir.display());
-            println!("check: not implemented yet");
+        Cmd::Check => check(&cli.mapping_dir)?,
+    }
+    Ok(())
+}
+
+fn check(mapping_dir: &Path) -> anyhow::Result<()> {
+    let issues = validate(mapping_dir)?;
+
+    let mut errors = 0usize;
+    let mut warnings = 0usize;
+
+    for issue in &issues {
+        let prefix = match issue.severity {
+            Severity::Error => {
+                errors += 1;
+                "error"
+            }
+            Severity::Warning => {
+                warnings += 1;
+                "warning"
+            }
+        };
+        match issue.line {
+            Some(n) => eprintln!("{}: {}:{}: {}", prefix, issue.file, n, issue.message),
+            None => eprintln!("{}: {}: {}", prefix, issue.file, issue.message),
         }
+    }
+
+    if errors > 0 {
+        eprintln!("\n{} ошибок, {} предупреждений", errors, warnings);
+        std::process::exit(1);
+    } else if warnings > 0 {
+        println!("OK ({} предупреждений, ошибок нет)", warnings);
+    } else {
+        println!("OK");
     }
     Ok(())
 }
