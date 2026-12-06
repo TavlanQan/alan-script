@@ -1,0 +1,5 @@
+from,from_members,to,to_members,both_ways
+OYO,О|Ё,AE,А|Э,no
+OYO,О|Ё,UYU,У|Ю,no
+UYU,У|Ю,YI,Ы|И,no
+AE,А|Э,YI,Ы|И,yes
