@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-  <path d="M 250 200 L 750 800 L 500 500 Z"/>
-  <path d="M 750 200 L 250 800 L 500 500 Z"/>
+  <path d="M 250 200 L 500 500 L 250 800 Z"/>
+  <path d="M 750 200 L 750 800 L 500 500 Z"/>
 </svg>
