@@ -773,8 +773,21 @@ mod tests {
 
     #[test]
     fn validate_soft_of_points_to_soft() {
+        // BE → твёрдый, BE_APOS → мягкий BE, BE_DOUBLE → мягкий BE_APOS
+        // (soft-of-soft). Reading твёрдого совпадает с базой мягкого,
+        // чтобы тест ловил только одну ошибку — soft-of-soft.
         let alphabet = vec![
-            consonant("A001", "E000", "BE"),
+            Record {
+                id: "A001".into(),
+                cp: "E000".into(),
+                name: "BE".into(),
+                kind: "consonant".into(),
+                reading: "Б".into(),
+                written_at: "any".into(),
+                status: "planned".into(),
+                notes: String::new(),
+                soft_of: String::new(),
+            },
             soft_consonant("A002", "E001", "BE_APOS", "BE", "Б'"),
             soft_consonant("A003", "E002", "BE_DOUBLE", "BE_APOS", "Б'"),
         ];
@@ -786,13 +799,24 @@ mod tests {
 
     #[test]
     fn validate_soft_of_reading_mismatch() {
+        // Твёрдый BE читается 'Б', мягкий BE_APOS — 'П'' (опечатка).
         let alphabet = vec![
-            consonant("A001", "E000", "BE"),
+            Record {
+                id: "A001".into(),
+                cp: "E000".into(),
+                name: "BE".into(),
+                kind: "consonant".into(),
+                reading: "Б".into(),
+                written_at: "any".into(),
+                status: "planned".into(),
+                notes: String::new(),
+                soft_of: String::new(),
+            },
             soft_consonant("A002", "E001", "BE_APOS", "BE", "П'"),
         ];
         let issues = validate_data(&alphabet, &[], &[], &[]);
         assert!(issues
             .iter()
-            .any(|i| i.message.contains("читается 'П''") && i.message.contains("'Б'")));
+            .any(|i| i.message.contains("читается 'П''") && i.message.contains("читается 'Б'")));
     }
 }
