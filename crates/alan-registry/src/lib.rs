@@ -631,9 +631,9 @@ mod tests {
             both_ways: "no".into(),
         }];
         let issues = validate_data(&[], &[], &harmony, &[]);
-        assert!(issues
-            .iter()
-            .any(|i| i.message.contains("'Я'") && i.message.contains("harmony")));
+        assert!(issues.iter().any(|i| i.file == "harmony.csv"
+            && i.message.contains("from_members 'Я'")
+            && i.message.contains("не является reading")));
     }
 
     #[test]
